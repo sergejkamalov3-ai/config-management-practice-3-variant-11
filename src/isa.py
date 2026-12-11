@@ -48,3 +48,24 @@ def parse(source):
             except ValueError as error:
                 raise ValueError(f"строка {number}: {error}") from error
     return program
+
+
+WIDTHS = {opcode: widths for opcode, widths, _ in FORMATS.values()}
+BYTE_BITS = 8
+
+
+def size(opcode):
+    """Return the number of bytes occupied by an instruction."""
+    bits = BYTE_BITS + sum(WIDTHS[opcode])
+    return (bits + BYTE_BITS - 1) // BYTE_BITS
+
+
+def encode(fields):
+    """Pack validated instruction fields least significant bits first."""
+    opcode, *values = fields
+    word = opcode
+    shift = BYTE_BITS
+    for value, width in zip(values, WIDTHS[opcode]):
+        word |= value << shift
+        shift += width
+    return word.to_bytes(size(opcode), "little")
