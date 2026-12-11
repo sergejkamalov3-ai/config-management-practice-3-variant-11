@@ -23,3 +23,8 @@ class MemoryTests(unittest.TestCase):
         for binary in (b"\x00", b"\xd5"):
             with self.subTest(binary=binary), self.assertRaises(ValueError):
                 run(binary)
+
+    def test_add(self):
+        memory = execute((EXAMPLES / "add.asm").read_text())
+        self.assertEqual(memory[400], 199)
+        self.assertEqual(memory[500], 254)

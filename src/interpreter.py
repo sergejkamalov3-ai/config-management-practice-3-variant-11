@@ -46,7 +46,7 @@ def run(binary):
         elif opcode == WRITE:
             memory[b] = registers[c]
         else:
-            raise ValueError("операция АЛУ пока недоступна")
+            registers[c] += memory.get(registers[b], 0)
     return memory
 
 
